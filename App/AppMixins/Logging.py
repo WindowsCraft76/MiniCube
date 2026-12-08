@@ -4,7 +4,6 @@ import threading
 import time
 import tkinter as tk
 from Config import (
-    ASSETS,
     TERMINAL_COLORS,
     TERMINAL_RESET
 )
@@ -43,7 +42,7 @@ class LoggingMixin:
         else:
             self.log_window = tk.Toplevel(self.root)
             self.log_window.title(t("logging.window.title"))
-            self.log_window.iconbitmap(str(ASSETS / "icon" / "icon_64x64.ico"))
+            self.log_window.iconphoto(False, self.large_icon, self.small_icon)
             self.log_window.geometry("600x300")
             self.log_window.protocol("WM_DELETE_WINDOW", self._on_close_log_window)
 

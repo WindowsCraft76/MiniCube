@@ -35,7 +35,7 @@ class AccountsMixin:
         
         self.acc_win = tk.Toplevel(self.root)
         self.acc_win.title(t("accounts.window.title"))
-        self.acc_win.iconbitmap(str(ASSETS / "icon" / "icon_64x64.ico"))
+        self.acc_win.iconphoto(False, self.large_icon, self.small_icon)
         self.acc_win.resizable(False, False)
         center_window(self.acc_win, 300, 250)
 
@@ -93,7 +93,7 @@ class AccountsMixin:
         self.connecting_win.title(t("accounts.connection_window.title"))
         self.connecting_win.resizable(False, False)
         with contextlib.suppress(Exception):
-            self.connecting_win.iconbitmap(str(ASSETS / "icon" / "icon_64x64.ico"))
+            self.connecting_win.iconphoto(False, self.large_icon, self.small_icon)
         center_window(self.connecting_win, 280, 90)
         self.connecting_win.transient(self.acc_win)
         self.connecting_win.protocol("WM_DELETE_WINDOW", lambda: None)

@@ -11,7 +11,6 @@ import ctypes
 import shutil
 from urllib.parse import unquote, urlparse
 from Config import (
-    ASSETS,
     DOWNLOADLAST_URL,
     TEMP_DIR
 )
@@ -88,7 +87,7 @@ class UpdatesMixin:
 
         popup = tk.Toplevel(self.root)
         popup.title(t("update.update_info.title"))
-        popup.iconbitmap(str(ASSETS / "icon" / "icon_64x64.ico"))
+        popup.iconphoto(False, self.large_icon, self.small_icon)
         popup.resizable(False, False)
         popup.transient(self.root)
 
@@ -139,7 +138,7 @@ class UpdatesMixin:
     def _build_update_window(self, remote_display):
         win = tk.Toplevel(self.root)
         win.title(t("update.update_window.title"))
-        win.iconbitmap(str(ASSETS / "icon" / "icon_64x64.ico"))
+        win.iconphoto(False, self.large_icon, self.small_icon)
         win.resizable(False, False)
         win.protocol("WM_DELETE_WINDOW", self._cancel_auto_update)
 

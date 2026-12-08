@@ -5,7 +5,6 @@ import tkinter as tk
 from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
 from Config import (
-    ASSETS,
     CACHE_DIR,
     GAME_DIR,
     SETTINGS_FILE
@@ -174,7 +173,7 @@ class SettingsMixin:
         win = self.settings_window = tk.Toplevel(self.root)
         win.title(t("settings.window.title"))
         win.resizable(False, False)
-        win.iconbitmap(str(ASSETS / "icon" / "icon_64x64.ico"))
+        win.iconphoto(False, self.large_icon, self.small_icon)
         center_window(win, 500, 320)
 
         self._temp_ram_var = tk.IntVar(value=self.ram_var.get())

@@ -9,6 +9,7 @@ from tkinter import messagebox
 from App import App
 from Config import (
     LOGS_DIR,
+    ASSETS
 )
 from DiscordRPC import DiscordRPC
 from SplashScreen import SplashScreen
@@ -49,6 +50,10 @@ def main():
 
     instance_lock, other_running = acquire_instance_slot()
     root = tk.Tk()
+
+    small_icon = tk.PhotoImage(file=(ASSETS / "logo" / "logo_32x32.png"))
+    large_icon = tk.PhotoImage(file=(ASSETS / "logo" / "logo_64x64.png"))
+
     root.withdraw()
 
     if other_running and not messagebox.askyesno(
@@ -62,6 +67,7 @@ def main():
         sys.exit(0)
 
     splash = SplashScreen(root)
+    splash.root.update()
     rpc = DiscordRPC()
 
     debug = "--debug" in sys.argv[1:]
@@ -91,13 +97,18 @@ def main():
 
     def start_launcher():
         try:
-            app = App(root, rpc=rpc, debug=debug)
+            app = App(
+                root,
+                rpc=rpc,
+                debug=debug,
+                large_icon=large_icon,
+                small_icon=small_icon,
+            )
             root.app = app
 
-            root.update()
-            root.after(100, splash.root.destroy)
-
             root.deiconify()
+            root.update()
+            splash.root.destroy()
 
         except Exception as e:
             if debug:

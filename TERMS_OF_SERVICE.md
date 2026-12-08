@@ -1,6 +1,6 @@
 # Terms of Service - MiniCube
 
-**Last updated:** 2026-07-12
+**Last updated:** 2026-12-08
 
 ## 1. Acceptance of Terms
 
@@ -30,7 +30,7 @@ By using MiniCube, you acknowledge and accept the statements contained in the [D
 
 ## 5. Open-Source License
 
-MiniCube is distributed under the **MIT License** ([file](https://windowscraft76.fr/minicube/r/license/)).
+MiniCube is distributed under the [**MIT License**](https://windowscraft76.fr/minicube/r/license/).
 
 You may use, modify, and distribute the software according to the terms of that license.
 

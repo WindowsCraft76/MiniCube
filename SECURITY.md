@@ -1,14 +1,16 @@
 # Security Policy - MiniCube
 
-**Last updated:** 2026-07-22
+**Last updated:** 2026-12-08
 
 ## Supported Versions
 
-| Version    | Supported          |
-| ---------- | ------------------ |
-| >= 0.7.1   | :white_check_mark: |
-| 0.7.0      | :warning:          |
-| < 0.7.0    | :x:                |
+| Version        | Supported          |
+| -------------- | ------------------ |
+| >= 0.10.2      | :white_check_mark: |
+| 0.8.0 - 0.10.1 | :warning:          |
+| 0.7.1          | :white_check_mark: |
+| 0.7.0          | :warning:          |
+| < 0.7.0        | :x:                |
 
 :white_check_mark: **Supported** - :warning: **Not supported** (Safe) - :x: **Not supported** (Not safe)
 
@@ -18,7 +20,7 @@
 
 ## Reporting a Vulnerability
 
-If you discover a security vulnerability in a supported version of the application, please report it to this address: contact@windowscraft76.fr
+If you discover a security vulnerability in a supported version of the application, please report it to this address: vulnerability@windowscraft76.fr
 
 ## Version Numbering System
 

@@ -6,7 +6,6 @@ from tkinter import messagebox, ttk
 import requests
 from AccountManager import AccountManager
 from Config import (
-    ASSETS,
     DISCLAIMER_URL,
     GAME_DIR,
     HELP_INSTALLED_VERSION_URL,
@@ -60,9 +59,11 @@ class App(
     CrashMixin,
     LaunchMixin,
 ):
-    def __init__(self, root, rpc=None, debug=None):
+    def __init__(self, root, rpc=None, debug=None, *, large_icon, small_icon):
         self.root = root
         self.debug = debug
+        self.large_icon = large_icon
+        self.small_icon = small_icon
         self._ui_locked = False
 
         self.log_window = None
@@ -101,12 +102,12 @@ class App(
         style = ttk.Style()
         style.theme_use('default')
         if debug:
-            self.root.title("MiniCube - Debug Mode")
+            self.root.title("MiniCube*")
         else:
             self.root.title("MiniCube")
         self.root.geometry("330x270")
         self.root.resizable(False, False)
-        self.root.iconbitmap(str(ASSETS / "icon" / "icon_64x64.ico"))
+        self.root.iconphoto(False, self.large_icon, self.small_icon)
 
         self.toolbar = tk.Menu(root, tearoff=0)
         menu = tk.Menu(self.toolbar, tearoff=0)

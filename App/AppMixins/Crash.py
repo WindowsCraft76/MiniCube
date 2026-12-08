@@ -7,7 +7,6 @@ import time
 import tkinter as tk
 from collections import deque
 from tkinter import messagebox
-from Config import ASSETS
 from AppMixins.Exceptions import _AbortLaunch
 from i18n import t
 from ScrollingButton import ScrollingButton
@@ -69,7 +68,7 @@ class CrashMixin:
             dialog.grab_set()
             dialog.resizable(False, False)
             with contextlib.suppress(Exception):
-                dialog.iconbitmap(str(ASSETS / "icon" / "icon_64x64.ico"))
+                dialog.iconphoto(False, self.large_icon, self.small_icon)
 
             tk.Label(
                 dialog, text=summary, wraplength=440, justify="left",

@@ -1,7 +1,7 @@
 <div align="center">
     <picture>
-        <source srcset="https://windowscraft76.fr/assets/minicube/banner_white_transparent_330x90.png" media="(prefers-color-scheme: dark)">
-        <source srcset="https://windowscraft76.fr/assets/minicube/banner_black_transparent_330x90.png" media="(prefers-color-scheme: light)">
+        <source srcset="https://windowscraft76.fr/assets/minicube/banner_330x90_transparent_white.png" media="(prefers-color-scheme: dark)">
+        <source srcset="https://windowscraft76.fr/assets/minicube/banner_330x90_transparent_black.png" media="(prefers-color-scheme: light)">
         <img src="" alt="Banner" width="330" height="90">
     </picture>
     <p>
@@ -9,7 +9,7 @@
         <a href="https://windowscraft76.fr/minicube/r/download/"><img alt="Downloads" src="https://img.shields.io/github/downloads/WindowsCraft76/MiniCube/total?style=for-the-badge"></a>
         <a href="https://windowscraft76.fr/minicube/r/license/"><img alt="License" src="https://img.shields.io/github/license/WindowsCraft76/MiniCube?style=for-the-badge"></a>
         <a href="https://www.python.org/downloads/release/python-3140/"><img alt="Python" src="https://img.shields.io/badge/python-3.14-blue?style=for-the-badge"></a>
-        <a href="http://kofi.windowscraft76.fr/"><img alt="ko-fi" src="https://img.shields.io/badge/Support_me_on_Ko--fi-FF5A16?logo=ko-fi&logoColor=white&style=for-the-badge"></a>
+        <a href="http://ko-fi.com/windows_craft76"><img alt="ko-fi" src="https://img.shields.io/badge/Support_me_on_Ko--fi-FF5A16?logo=ko-fi&logoColor=white&style=for-the-badge"></a>
         <br>
         <a href="https://windowscraft76.fr/minicube/help/"><img alt="Wiki" src="https://img.shields.io/badge/visit_the_wiki-8A2BE2?style=for-the-badge"></a>
         <a href="https://windowscraft76.fr/minicube/r/discussions/"><img alt="Discussions" src="https://img.shields.io/badge/visit_the_discussions-red?style=for-the-badge"></a>

@@ -1,4 +1,5 @@
 import os
+import tkinter as tk
 from pathlib import Path
 
 ASSETS = Path(__file__).resolve().parent.parent / "Assets"
@@ -94,4 +95,4 @@ CONNECTIVITY_CHECK_HOSTS = (("1.1.1.1", 443), ("8.8.8.8", 443), ("windowscraft76
 
 DEFAULT_LANGUAGE = "en_us"
 
-MAX_INSTANCE_SLOTS = 16
+MAX_INSTANCE_SLOTS = 255
