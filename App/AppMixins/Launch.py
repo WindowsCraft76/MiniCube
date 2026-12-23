@@ -1,14 +1,16 @@
-import os
 import re
 import subprocess
 import threading
 import time
+import os
+from pathlib import Path
 from tkinter import messagebox
 from Config import (
     ASSETS_DIR,
     LIBRARIES_DIR,
     VERSIONS_DIR
 )
+from Platform import CLASSPATH_SEPARATOR, IS_LINUX, detached_process_kwargs, library_matches_arch
 from VersionManager import read_local_version
 from MicrosoftAuth import MicrosoftAuth
 from AppMixins.Exceptions import _AbortLaunch
@@ -97,7 +99,7 @@ class LaunchMixin:
         return result
 
     def _build_jvm_and_game_args(self, version_data, version_id, natives_dir, cp_str, active_user, uuid, token, launcher_version):
-        game_dir = self.game_dir
+        game_dir = Path(self.game_dir).expanduser().resolve()
         try:
             game_dir.mkdir(parents=True, exist_ok=True)
         except OSError as e:
@@ -108,7 +110,7 @@ class LaunchMixin:
             "launcher_name": "MiniCube",
             "launcher_version": f"{launcher_version}",
             "classpath": cp_str,
-            "classpath_separator": os.pathsep,
+            "classpath_separator": CLASSPATH_SEPARATOR,
             "library_directory": str(LIBRARIES_DIR),
             "version_name": version_id,
             "game_directory": str(game_dir),
@@ -214,7 +216,7 @@ class LaunchMixin:
         classpath = []
         seen_lib_paths = set()
         for path, _ in self._iter_library_artifacts(version_data):
-            if path in seen_lib_paths:
+            if path in seen_lib_paths or not library_matches_arch(path):
                 continue
             seen_lib_paths.add(path)
             jar_path = LIBRARIES_DIR / path
@@ -222,7 +224,7 @@ class LaunchMixin:
                 classpath.append(str(jar_path))
 
         classpath.append(str(VERSIONS_DIR / version_id / f"{version_id}.jar"))
-        return os.pathsep.join(classpath)
+        return CLASSPATH_SEPARATOR.join(classpath)
 
     def _authenticate(self):
         if self.is_offline_var.get():
@@ -308,6 +310,7 @@ class LaunchMixin:
         self.log(f"[Command] {command}", "info")
 
         try:
+            game_dir = Path(self.game_dir).expanduser().resolve()
             self.update_progress(t("progress_label.loading"))
             self._update_rpc_playing(version_id, active_user, uuid)
             launch_time = time.strftime("%Y-%m-%d %H:%M:%S")
@@ -317,14 +320,15 @@ class LaunchMixin:
             if fully_exit:
                 game_process = subprocess.Popen(
                     args,
+                    cwd=game_dir,
                     stdin=subprocess.DEVNULL,
                     stdout=subprocess.DEVNULL,
                     stderr=subprocess.DEVNULL,
-                    creationflags=0x00000008 | 0x00000200,
+                    **detached_process_kwargs(),
                 )
             else:
                 game_process = subprocess.Popen(
-                    args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                    args, cwd=game_dir, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                     text=True, encoding="utf-8", errors="replace"
                 )
             self._game_stop_requested = False

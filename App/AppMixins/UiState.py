@@ -1,7 +1,7 @@
 import contextlib
-import os
 import time
 import tkinter as tk
+from Platform import open_path
 from i18n import t
 
 
@@ -11,8 +11,7 @@ class UiStateMixin:
         folder_path = self.game_dir
         with contextlib.suppress(OSError):
             folder_path.mkdir(parents=True, exist_ok=True)
-        if os.name == "nt":
-            os.startfile(folder_path)
+        open_path(folder_path)
 
     # attribute, active state, blocked by _ui_locked, requires internet
     _WIDGET_RULES = (
@@ -58,8 +57,6 @@ class UiStateMixin:
 
         self.root.config(menu=self.toolbar)
         self._redraw_menubar()
-        self._right_align_notifications()
-        self.root.after(250, self._right_align_notifications)
 
         self._apply_widget_states()
 

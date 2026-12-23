@@ -8,6 +8,7 @@ from Config import (
 )
 from MicrosoftAuth import MicrosoftAuth
 from SplashScreen import center_window
+from Theme import ui_font
 from i18n import t
 from ScrollingButton import ScrollingButton
 
@@ -106,7 +107,9 @@ class AccountsMixin:
             pady=25
         ).pack()
 
-        self.connecting_win.grab_set()
+        with contextlib.suppress(tk.TclError):
+            self.connecting_win.wait_visibility()
+            self.connecting_win.grab_set()
 
     def _on_login_finished(self, account_data):
         if getattr(self, "connecting_win", None) and self.connecting_win.winfo_exists():
@@ -223,20 +226,21 @@ class AccountsMixin:
 
             options_btn = ScrollingButton(
                 row, text="⋮", bg="white", relief=tk.FLAT,
-                font=("Segoe UI", 12, "bold"), width=2,
+                font=ui_font(12, "bold"), width=2,
+                highlightthickness=0, borderwidth=0,
                 command=lambda u=username, uid=uuid: self._open_account_options_menu(u, uid)
             )
             options_btn.pack(side=tk.RIGHT, padx=(4, 10))
 
             star_label = tk.Label(
                 row, text="★" if uuid == self.default_account else "",
-                bg="white", fg="#f4b400", font=("Segoe UI", 12, "bold"), width=2
+                bg="white", fg="#f4b400", font=ui_font(12, "bold"), width=2
             )
             star_label.pack(side=tk.RIGHT)
 
             name_label = tk.Label(
                 row, text=username, bg="white",
-                font=("Segoe UI", 10), anchor="center"
+                font=ui_font(10), anchor="center"
             )
             name_label.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
 

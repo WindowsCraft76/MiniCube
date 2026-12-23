@@ -10,6 +10,7 @@ from Config import (
     VERSIONS_DIR
 )
 from AppMixins.Exceptions import _AbortLaunch
+from Platform import library_matches_arch
 from i18n import t
 
 
@@ -159,7 +160,7 @@ class DownloadMixin:
     def _download_version_files(self, version_data, objects, force=False):
         missing_libs = []
         for path, url in self._iter_library_artifacts(version_data):
-            if not url:
+            if not url or not library_matches_arch(path):
                 continue
             lib_path = LIBRARIES_DIR / path
             if force or not (lib_path.is_file() and lib_path.stat().st_size > 0):

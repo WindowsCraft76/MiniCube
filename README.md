@@ -57,7 +57,8 @@ Future features will be added in upcoming updates.
 Currently supported:
 
 * **Windows**
-* *Linux Coming Soom!*
+* **Linux**
+* *MacOS (maybe)*
 
 Support for other operating systems may come in the future.
 

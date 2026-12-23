@@ -128,7 +128,6 @@ class LifecycleMixin:
             return
         self._ui_ready = True
         self.root.unbind("<Map>")
-        self.root.after(50, self._right_align_notifications)
         if self._pending_no_internet_popup:
             self._pending_no_internet_popup = False
             self._show_no_internet_info()

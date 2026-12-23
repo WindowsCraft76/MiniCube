@@ -1,10 +1,22 @@
 import os
-import tkinter as tk
+import sys
 from pathlib import Path
 
-ASSETS = Path(__file__).resolve().parent.parent / "Assets"
-LANG_DIR = Path(__file__).resolve().parent.parent / "Lang"
-BASE_DIR = Path(os.path.expandvars(r"%appdata%")) / ".MiniCube"
+APP_ROOT = Path(__file__).resolve().parent.parent
+ASSETS = APP_ROOT / "Assets"
+LANG_DIR = APP_ROOT / "Lang"
+
+
+def _default_base_dir() -> Path:
+    override = os.getenv("MINICUBE_HOME")
+    if override:
+        return Path(override).expanduser().resolve()
+    if sys.platform == "win32":
+        return Path(os.getenv("APPDATA") or Path.home()) / ".MiniCube"
+    return Path.home() / ".MiniCube"
+
+
+BASE_DIR = _default_base_dir()
 
 META_DIR = BASE_DIR / "Meta"
 GAME_DIR = BASE_DIR / "GameFile"
@@ -25,6 +37,7 @@ CACHE_DIR = DATA_DIR / "Cache"
 SETTINGS_FILE = DATA_DIR / "settings.json"
 ACCOUNTS_FILE = DATA_DIR / "accounts.pem"
 SALT_FILE = DATA_DIR / ".salt"
+SECRET_FILE = DATA_DIR / ".secret"
 
 for i in [
     META_DIR, DATA_DIR, GAME_DIR, VERSIONS_DIR, ASSETS_DIR,

@@ -27,7 +27,7 @@ class LoggingMixin:
         if self.debug:
             with _print_lock:
                 terminal_message = f"[{kind.upper()}] {timestamped}"
-                if sys.stdout.isatty():
+                if sys.stdout is not None and sys.stdout.isatty():
                     color = TERMINAL_COLORS.get(kind, TERMINAL_COLORS["info"])
                     terminal_message = f"{color}{terminal_message}{TERMINAL_RESET}"
                 print(terminal_message)

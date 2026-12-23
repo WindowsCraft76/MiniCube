@@ -1,13 +1,13 @@
 import contextlib
-import os
 import platform
-import subprocess
 import threading
 import time
 import tkinter as tk
 from collections import deque
 from tkinter import messagebox
 from AppMixins.Exceptions import _AbortLaunch
+from Platform import open_path
+from Theme import ui_font
 from i18n import t
 from ScrollingButton import ScrollingButton
 
@@ -40,13 +40,7 @@ class CrashMixin:
 
     def _open_with_default_app(self, path):
         try:
-            system = platform.system().lower()
-            if system.startswith("win"):
-                os.startfile(str(path))
-            elif system.startswith("darwin"):
-                subprocess.Popen(["open", str(path)])
-            else:
-                subprocess.Popen(["xdg-open", str(path)])
+            open_path(path)
         except Exception as e:
             self.log(f"Unable to open {path}: {e}", "error")
 
@@ -65,14 +59,13 @@ class CrashMixin:
             dialog = tk.Toplevel(self.root)
             dialog.title(title)
             dialog.transient(self.root)
-            dialog.grab_set()
             dialog.resizable(False, False)
             with contextlib.suppress(Exception):
                 dialog.iconphoto(False, self.large_icon, self.small_icon)
 
             tk.Label(
                 dialog, text=summary, wraplength=440, justify="left",
-                font=("Segoe UI", 10, "bold")
+                font=ui_font(10, "bold")
             ).pack(padx=15, pady=(15, 5), anchor="w")
 
             if details:
@@ -120,6 +113,9 @@ class CrashMixin:
             x = self.root.winfo_x() + (self.root.winfo_width() - dialog.winfo_width()) // 2
             y = self.root.winfo_y() + (self.root.winfo_height() - dialog.winfo_height()) // 2
             dialog.geometry(f"+{x}+{y}")
+            with contextlib.suppress(tk.TclError):
+                dialog.wait_visibility()
+                dialog.grab_set()
 
         self.root.after(0, build)
         event.wait()
@@ -147,7 +143,7 @@ class CrashMixin:
 
         if choice == "repair" and self.no_internet:
             self.log("Repair is unavailable while offline.", "warn")
-            self._show_error_and_wait(t("crash.error_box.repair_failed.title"), threading(t("crash.error_box.repair_failed.detail")))
+            self._show_error_and_wait(t("crash.error_box.repair_failed.title"), t("crash.error_box.repair_failed.detail"))
             raise _AbortLaunch()
 
         if choice == "repair":

@@ -1,13 +1,9 @@
+import platform
 import re
 import requests
-import platform
 from urllib.parse import urljoin
-from Config import API_URL, DOWNLOADLAST_URL, REGISTRY_KEY_PATH, REGISTRY_VALUE_NAME
-
-try:
-    import winreg
-except ImportError:
-    winreg = None
+from Config import API_URL, DOWNLOADLAST_URL
+from Platform import IS_LINUX, api_os_key, linux_package_format, read_installed_version
 
 TYPE_SUFFIXES = {
     "release": "r",
@@ -17,42 +13,9 @@ TYPE_SUFFIXES = {
 
 SUFFIX_TO_TYPE = {v: k for k, v in TYPE_SUFFIXES.items()}
 
-def _query_registry(use32bit_view: bool = False) -> str:
-    if winreg is None:
-        return ""
-
-    access_flag = winreg.KEY_WOW64_32KEY if use32bit_view else winreg.KEY_WOW64_64KEY
-
-    try:
-        key = winreg.OpenKey(
-            winreg.HKEY_LOCAL_MACHINE,
-            REGISTRY_KEY_PATH,
-            0,
-            winreg.KEY_READ | access_flag,
-        )
-        try:
-            value, _ = winreg.QueryValueEx(key, REGISTRY_VALUE_NAME)
-        finally:
-            winreg.CloseKey(key)
-
-        return str(value).strip()
-
-    except FileNotFoundError:
-        return ""
-    except Exception:
-        return ""
-
 
 def read_local_version() -> str:
-    result = _query_registry(use32bit_view=False)
-    if result:
-        return result
-
-    result = _query_registry(use32bit_view=True)
-    if result:
-        return result
-
-    return ""
+    return (read_installed_version() or "").strip()
 
 def strip_version_decorators(raw: str) -> str:
     if not raw:
@@ -240,7 +203,7 @@ def get_update_page_url():
     return DOWNLOADLAST_URL
 
 def _extract_file_url(files) -> str:
-    current_os = platform.system().lower()
+    current_os = api_os_key().lower()
 
     pairs = []
     if isinstance(files, dict):
@@ -257,6 +220,13 @@ def _extract_file_url(files) -> str:
         if isinstance(value, str):
             return value.strip()
         if isinstance(value, dict):
+            if IS_LINUX:
+                fmt = linux_package_format()
+                arm = platform.machine().lower() in ("arm64", "aarch64")
+                arch = {"deb": ("amd64", "arm64"), "rpm": ("x86_64", "aarch64")}.get(fmt)
+                by_arch = value.get(fmt)
+                if arch and isinstance(by_arch, dict) and isinstance(by_arch.get(arch[arm]), str):
+                    return by_arch[arch[arm]].strip()
             for key in ("url", "link", "download", "href", "file"):
                 if isinstance(value.get(key), str):
                     return value[key].strip()

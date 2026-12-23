@@ -7,8 +7,8 @@ import tkinter as tk
 import webbrowser
 from pathlib import Path
 from tkinter import messagebox, ttk
-import ctypes
 import shutil
+import subprocess
 from urllib.parse import unquote, urlparse
 from Config import (
     DOWNLOADLAST_URL,
@@ -18,6 +18,7 @@ from VersionManager import (
     check_for_update,
     get_update_page_url,
 )
+from Platform import IS_WINDOWS, detached_process_kwargs, linux_package_format
 from i18n import t
 from ScrollingButton import ScrollingButton
 
@@ -167,8 +168,11 @@ class UpdatesMixin:
                     name = unquote(match.group(1)).strip()
                 if not name:
                     name = Path(unquote(urlparse(r.url).path)).name
-                if Path(name).suffix.lower() != ".exe":
-                    name = "MiniCube-Setup.exe"
+                name = Path(name).name
+                allowed_suffixes = (".exe",) if IS_WINDOWS else (".deb", ".rpm")
+                if Path(name).suffix.lower() not in allowed_suffixes:
+                    name = "MiniCube-Setup" + (".exe" if IS_WINDOWS else f".{linux_package_format()}")
+                TEMP_DIR.mkdir(parents=True, exist_ok=True)
                 dest = TEMP_DIR / name
                 done, last_ui = 0, 0.0
                 with open(dest, "wb") as f:
@@ -226,15 +230,26 @@ class UpdatesMixin:
     def _finish_auto_update(self, installer: Path):
         self._update_status.config(text=t("update.update_window.label.launching"))
         self._update_win.update_idletasks()
-        self.log(f"Launching installer: {installer} --update", "info")
+        self.log(f"Launching installer: {installer}", "info")
 
         self._shutdown_app()
 
         try:
-            rc = ctypes.windll.shell32.ShellExecuteW(
-                None, "open", str(installer), "--update", str(installer.parent), 1
-            )
-            launched = rc > 32
+            if IS_WINDOWS:
+                import ctypes
+                rc = ctypes.windll.shell32.ShellExecuteW(
+                    None, "open", str(installer), "--update", str(installer.parent), 1
+                )
+                launched = rc > 32
+            else:
+                updater = Path("/usr/bin/minicube-update")
+                command = [str(updater)] if updater.is_file() else ["xdg-open"]
+                subprocess.Popen(
+                    [*command, str(installer)],
+                    stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                    **detached_process_kwargs(),
+                )
+                launched = True
         except Exception:
             launched = False
         if not launched:

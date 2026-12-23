@@ -150,7 +150,6 @@ class App(
         self._notif_anchor_index = self.toolbar.index("end") + 1
 
         self.root.config(menu=self.toolbar)
-        self.root.after(500, self._right_align_notifications)
 
         self.start_launch_sequence()
 
@@ -197,8 +196,11 @@ class App(
 
         self.log("Loading interface...", "info")
 
-        self.account_frame = tk.Frame(root)
-        self.account_frame.pack(pady=(5, 0))
+        self.main_frame = tk.Frame(root)
+        self.main_frame.pack(expand=True)
+
+        self.account_frame = tk.Frame(self.main_frame)
+        self.account_frame.pack()
 
         self.account_label = tk.Label(self.account_frame, text=t("app.label.account"))
         self.account_menu = ttk.Combobox(
@@ -212,7 +214,7 @@ class App(
         self.offline_entry = tk.Entry(self.account_frame, textvariable=self.username_var)
 
         self.offline_check = tk.Checkbutton(
-            root, 
+            self.main_frame,
             text=t("app.check.offline"),
             variable=self.is_offline_var, 
             command=self.toggle_account_mode
@@ -221,20 +223,20 @@ class App(
 
         self.refresh_accounts_ui()
 
-        self.version_label = tk.Label(root, text=t("app.label.version"))
+        self.version_label = tk.Label(self.main_frame, text=t("app.label.version"))
         self.version_label.pack(pady=(0, 2))
-        self.version_menu = ttk.Combobox(root, textvariable=self.version_var, state="disabled", width=25)
+        self.version_menu = ttk.Combobox(self.main_frame, textvariable=self.version_var, state="disabled", width=25)
         self.version_menu.pack(pady=(0, 0))
 
-        self.snapshot_check = tk.Checkbutton(root, text=t("app.check.snapshot"), variable=self.show_snapshots_var, command=self.refresh_version_list)
+        self.snapshot_check = tk.Checkbutton(self.main_frame, text=t("app.check.snapshot"), variable=self.show_snapshots_var, command=self.refresh_version_list)
         self.snapshot_check.pack(pady=(3, 0))
-        self.snapshot_link = tk.Label(root, text=t("app.label.help.installed_version"), fg="blue", cursor="hand2")
+        self.snapshot_link = tk.Label(self.main_frame, text=t("app.label.help.installed_version"), fg="blue", cursor="hand2")
         self.snapshot_link.bind("<Button-1>", lambda _event: webbrowser.open(HELP_INSTALLED_VERSION_URL))
 
-        self.launch_btn = ScrollingButton(root, text=t("launch_button.play"), command=self._on_launch_button, width=15, anchor="center")
+        self.launch_btn = ScrollingButton(self.main_frame, text=t("launch_button.play"), command=self._on_launch_button, width=15, anchor="center")
         self.launch_btn.pack(pady=(20, 0))
 
-        self.progress_label = tk.Label(root, text=t("progress_label.waiting"))
+        self.progress_label = tk.Label(self.main_frame, text=t("progress_label.waiting"))
         self.progress_label.pack(pady=(10, 0))
 
         self.version_manifest = {}

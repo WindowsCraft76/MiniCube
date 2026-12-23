@@ -1,4 +1,4 @@
-import platform
+import tarfile
 import zipfile
 from pathlib import Path
 from Config import (
@@ -8,6 +8,20 @@ from Config import (
     NATIVES_DIR
 )
 from AppMixins.Exceptions import _AbortLaunch
+from Platform import (
+    IS_WINDOWS,
+    archive_extension,
+    arch_tokens,
+    azul_arch,
+    azul_os_name,
+    find_java_home,
+    is_musl_java_path,
+    is_musl_system,
+    java_executable,
+    machine_arch,
+    make_tree_executable,
+    mojang_os_name,
+)
 from i18n import t
 
 
@@ -21,30 +35,28 @@ class JavaMixin:
         return java_info.get("majorVersion", 8)
 
     def _find_local_java(self, major_version: int):
+        tokens = arch_tokens()
         for item in JAVA_DIR.iterdir():
             if not item.is_dir():
                 continue
 
             name = item.name.lower()
-            if (
-                not name.startswith(f"zulu{major_version}")
-                or not any(
-                    architecture in name
-                    for architecture in ("-x64", "_x64", "-amd64", "_amd64")
-                )
-                or "aarch64" in name
-                or "arm64" in name
-            ):
+            if not name.startswith(f"zulu{major_version}"):
+                continue
+            if ("musl" in name) != is_musl_system():
+                continue
+            if not any(token in name for token in tokens):
                 continue
 
-            javaw = item / "bin" / "javaw.exe"
-            if javaw.exists():
-                return javaw
+            home = find_java_home(item)
+            if home is None:
+                continue
+            exe = java_executable(home)
+            if exe.exists():
+                return exe
         return None
 
     def ensure_java_installed(self, major_version: int):
-        java_architecture = "x64"
-
         javaw = self._find_local_java(major_version)
         if javaw:
             self.log(f"Java {major_version} already present", "info")
@@ -56,8 +68,9 @@ class JavaMixin:
         api_url = (
             f"{API_AZUL_URL}/metadata/v1/zulu/packages/"
             f"?java_version={major_version}"
-            "&os=windows"
-            f"&arch={java_architecture}"
+            f"&os={azul_os_name()}"
+            f"&arch={azul_arch()}"
+            f"&archive_type={archive_extension()}"
             "&java_package_type=jre"
             "&javafx_bundled=false"
         )
@@ -69,19 +82,32 @@ class JavaMixin:
 
         pkg = packages[0]
         download_url = pkg["download_url"]
-        zip_name = Path(download_url).name
-        zip_path = JAVA_DIR / zip_name
+        archive_name = Path(download_url).name
+        archive_path = JAVA_DIR / archive_name
 
-        self.log(f"Downloading {zip_name}...", "info")
-        self._urlretrieve(download_url, zip_path)
-        self.log(f"Downloaded {zip_name}", "success")
+        self.log(f"Downloading {archive_name}...", "info")
+        self._urlretrieve(download_url, archive_path)
+        self.log(f"Downloaded {archive_name}", "success")
 
         self.update_progress(t("progress_label.extracte_java"))
         self.log(f"Extracting Java {major_version}...", "info")
-        with zipfile.ZipFile(zip_path, "r") as zip_ref:
-            zip_ref.extractall(JAVA_DIR)
+        if IS_WINDOWS:
+            with zipfile.ZipFile(archive_path, "r") as zip_ref:
+                zip_ref.extractall(JAVA_DIR)
+        else:
+            with tarfile.open(archive_path, "r:gz") as tar_ref:
+                if hasattr(tarfile, "data_filter"):
+                    tar_ref.extractall(JAVA_DIR, filter="data")
+                else:
+                    tar_ref.extractall(JAVA_DIR)
 
-        zip_path.unlink(missing_ok=True)
+        archive_path.unlink(missing_ok=True)
+        if not IS_WINDOWS:
+            for folder in JAVA_DIR.iterdir():
+                if folder.is_dir():
+                    home = find_java_home(folder)
+                    if home is not None:
+                        make_tree_executable(home)
 
         javaw = self._find_local_java(major_version)
         if javaw:
@@ -92,14 +118,7 @@ class JavaMixin:
         raise RuntimeError(f"No Java package found for Java {major_version}")
 
     def _current_os_name(self):
-        system = platform.system().lower()
-        if system.startswith("win"):
-            return "windows"
-        if system.startswith("linux"):
-            return "linux"
-        if system.startswith("darwin"):
-            return "osx"
-        raise RuntimeError(f"Unsupported OS: {system}")
+        return mojang_os_name()
 
     def _rules_allow(self, rules):
         if not rules:
@@ -115,7 +134,7 @@ class JavaMixin:
                 if name and name != self._current_os_name():
                     continue
                 arch = os_rule.get("arch")
-                if arch and arch not in (platform.machine().lower(), platform.machine()):
+                if arch and arch != machine_arch():
                     continue
             allowed = action_allow
         return allowed
@@ -141,6 +160,7 @@ class JavaMixin:
             classifier_key = natives.get(os_name)
             if not classifier_key:
                 continue
+            classifier_key = classifier_key.replace("${arch}", "32" if machine_arch() == "x86" else "64")
 
             classifiers = downloads.get("classifiers", {})
             native_info = classifiers.get(classifier_key)
@@ -210,7 +230,12 @@ class JavaMixin:
         self._set_launch_button(t("launch_button.loading"), "disabled")
         self.update_progress(t("progress_label.loading_java"))
 
-        if cached_java_path and cached_java_major == java_major and Path(cached_java_path).exists():
+        if (
+            cached_java_path
+            and cached_java_major == java_major
+            and Path(cached_java_path).exists()
+            and not is_musl_java_path(cached_java_path)
+        ):
             return Path(cached_java_path), java_major, NATIVES_DIR / version_id
 
         self.log(f"Preparing Java {java_major} runtime.", "info")

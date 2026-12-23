@@ -147,8 +147,10 @@ class MicrosoftAuth:
 
         def run_server():
             socketserver.TCPServer.allow_reuse_address = True
-            with socketserver.TCPServer(("localhost", 8080), Handler) as httpd:
-                while auth.auth_code is None and not auth.auth_failed:
+            with socketserver.TCPServer(("127.0.0.1", 8080), Handler) as httpd:
+                httpd.timeout = 1
+                deadline = time.time() + 150
+                while auth.auth_code is None and not auth.auth_failed and time.time() < deadline:
                     httpd.handle_request()
 
         threading.Thread(target=run_server, daemon=True).start()

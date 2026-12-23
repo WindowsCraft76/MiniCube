@@ -7,6 +7,7 @@ import tkinter as tk
 import traceback
 from tkinter import messagebox
 from App import App
+from Theme import apply_windows_look
 from Config import (
     LOGS_DIR,
     ASSETS
@@ -19,7 +20,7 @@ _ANSI_ESCAPE = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]")
 
 class Tee:
     def __init__(self, *files):
-        self.files = files
+        self.files = tuple(f for f in files if f is not None)
 
     def write(self, data):
         for f in self.files:
@@ -49,7 +50,8 @@ def _show_fatal_error(error):
 def main():
 
     instance_lock, other_running = acquire_instance_slot()
-    root = tk.Tk()
+    root = tk.Tk(baseName="minicube", className="minicube")
+    apply_windows_look(root)
 
     small_icon = tk.PhotoImage(file=(ASSETS / "logo" / "logo_32x32.png"))
     large_icon = tk.PhotoImage(file=(ASSETS / "logo" / "logo_64x64.png"))
