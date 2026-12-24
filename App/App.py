@@ -105,7 +105,7 @@ class App(
             self.root.title("MiniCube*")
         else:
             self.root.title("MiniCube")
-        self.root.geometry("330x270")
+        self.root.geometry("335x275")
         self.root.resizable(False, False)
         self.root.iconphoto(False, self.large_icon, self.small_icon)
 

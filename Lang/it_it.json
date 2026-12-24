@@ -92,6 +92,7 @@
     "settings.info_box.game_directory_changed.detail": "Cartella del gioco aggiornata.\nI tuoi mondi e le tue impostazioni esistenti non vengono spostati automaticamente.",
     "microsoft_auth.error_box.auth_fail.title": "Errore",
     "microsoft_auth.error_box.auth_fail.detail": "Autenticazione non riuscita! Consulta i log per maggiori dettagli.",
+    "accounts.connection_window.button.cancel": "Cancella",
     "accounts.window.title": "Gestisci gli account",
     "accounts.label.no_account": "Nessun account disponibile",
     "accounts.button.add": "Aggiungi un account",

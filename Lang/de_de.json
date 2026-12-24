@@ -92,6 +92,7 @@
     "settings.info_box.game_directory_changed.detail": "Spielverzeichnis aktualisiert.\nDeine vorhandenen Welten und Einstellungen werden nicht automatisch verschoben.",
     "microsoft_auth.error_box.auth_fail.title": "Fehler",
     "microsoft_auth.error_box.auth_fail.detail": "Authentifizierung fehlgeschlagen! Weitere Details findest du in den Protokollen.",
+    "accounts.connection_window.button.cancel": "Abbrechen",
     "accounts.window.title": "Konten verwalten",
     "accounts.label.no_account": "Kein Konto verfügbar",
     "accounts.button.add": "Konto hinzufügen",

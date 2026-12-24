@@ -92,6 +92,7 @@
     "settings.info_box.game_directory_changed.detail": "게임 디렉터리가 업데이트되었습니다.\n기존 월드와 설정은 자동으로 이동되지 않습니다.",
     "microsoft_auth.error_box.auth_fail.title": "오류",
     "microsoft_auth.error_box.auth_fail.detail": "인증에 실패했습니다! 자세한 내용은 로그를 확인하세요.",
+    "accounts.connection_window.button.cancel": "취소",
     "accounts.window.title": "계정 관리",
     "accounts.label.no_account": "사용 가능한 계정이 없습니다",
     "accounts.button.add": "계정 추가",

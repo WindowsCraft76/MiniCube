@@ -80,12 +80,17 @@ class AccountsMixin:
         if hasattr(self, "add_account_btn"):
             self.add_account_btn.config(state="disabled")
 
+        self._login_attempt = getattr(self, "_login_attempt", 0) + 1
+        attempt = self._login_attempt
+
+        ms_auth = MicrosoftAuth(app=self)
+        self._ms_auth = ms_auth
+
         self._show_connecting_popup()
 
         def worker():
-            ms_auth = MicrosoftAuth(app=self)
             account_data = ms_auth.login()
-            self.root.after(0, lambda: self._on_login_finished(account_data))
+            self.root.after(0, lambda: self._on_login_finished(account_data, attempt))
 
         threading.Thread(target=worker, daemon=True).start()
 
@@ -95,23 +100,36 @@ class AccountsMixin:
         self.connecting_win.resizable(False, False)
         with contextlib.suppress(Exception):
             self.connecting_win.iconphoto(False, self.large_icon, self.small_icon)
-        center_window(self.connecting_win, 280, 90)
+        center_window(self.connecting_win, 280, 120)
         self.connecting_win.transient(self.acc_win)
-        self.connecting_win.protocol("WM_DELETE_WINDOW", lambda: None)
+        self.connecting_win.protocol("WM_DELETE_WINDOW", self._cancel_login)
 
         tk.Label(
             self.connecting_win,
             text=t("accounts.connection_window.message"),
             justify="center",
             padx=15,
-            pady=25
+            pady=20
         ).pack()
+
+        ScrollingButton(
+            self.connecting_win,
+            text=t("accounts.connection_window.button.cancel"),
+            command=self._cancel_login,
+            width=12
+        ).pack(pady=(0, 12))
 
         with contextlib.suppress(tk.TclError):
             self.connecting_win.wait_visibility()
             self.connecting_win.grab_set()
 
-    def _on_login_finished(self, account_data):
+    def _cancel_login(self):
+        self._login_attempt += 1
+        if getattr(self, "_ms_auth", None):
+            self._ms_auth.cancel()
+        self._close_connecting_popup()
+
+    def _close_connecting_popup(self):
         if getattr(self, "connecting_win", None) and self.connecting_win.winfo_exists():
             try:
                 self.connecting_win.grab_release()
@@ -120,8 +138,15 @@ class AccountsMixin:
                 pass
         self.connecting_win = None
 
-        if hasattr(self, "add_account_btn"):
-            self.add_account_btn.config(state=self._online_only_state())
+        add_btn = getattr(self, "add_account_btn", None)
+        if add_btn is not None and add_btn.winfo_exists():
+            add_btn.config(state=self._online_only_state())
+
+    def _on_login_finished(self, account_data, attempt):
+        if attempt != self._login_attempt:
+            return
+
+        self._close_connecting_popup()
 
         if account_data:
             self.account_manager.add_account(account_data)

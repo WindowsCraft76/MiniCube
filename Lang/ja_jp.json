@@ -92,6 +92,7 @@
     "settings.info_box.game_directory_changed.detail": "ゲームディレクトリを更新しました。\n既存のワールドや設定は自動的には移動されません。",
     "microsoft_auth.error_box.auth_fail.title": "エラー",
     "microsoft_auth.error_box.auth_fail.detail": "認証に失敗しました！ 詳細はログをご確認ください。",
+    "accounts.connection_window.button.cancel": "キャンセル",
     "accounts.window.title": "アカウントを管理",
     "accounts.label.no_account": "利用可能なアカウントがありません",
     "accounts.button.add": "アカウントを追加",

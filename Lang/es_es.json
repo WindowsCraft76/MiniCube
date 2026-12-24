@@ -92,6 +92,7 @@
     "settings.info_box.game_directory_changed.detail": "Directorio del juego actualizado.\nTus mundos y ajustes existentes no se mueven automáticamente.",
     "microsoft_auth.error_box.auth_fail.title": "Error",
     "microsoft_auth.error_box.auth_fail.detail": "¡Error de autenticación! Consulta los registros para más detalles.",
+    "accounts.connection_window.button.cancel": "Cancelar",
     "accounts.window.title": "Administrar cuentas",
     "accounts.label.no_account": "No hay ninguna cuenta disponible",
     "accounts.button.add": "Añadir una cuenta",

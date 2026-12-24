@@ -58,7 +58,7 @@ Currently supported:
 
 * **Windows**
 * **Linux**
-* *MacOS (maybe)*
+* *MacOS coming soom (maybe)*
 
 Support for other operating systems may come in the future.
 

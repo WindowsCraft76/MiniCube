@@ -103,6 +103,7 @@
     "accounts.warning_box.no_internet.detail": "You are offline.\nAdding an account requires an internet connection.",
     "accounts.connection_window.title": "Connecting...",
     "accounts.connection_window.message": "Connecting to Microsoft...\nPlease continue in your browser.",
+    "accounts.connection_window.button.cancel": "Cancel",
     "accounts.warning_box.refresh_token.title": "Refresh token",
     "accounts.warning_box.refresh_token.detail": "You are offline.\nRefreshing a token requires an internet connection.",
     "accounts.error_box.refresh_token.title": "Refresh token failed",

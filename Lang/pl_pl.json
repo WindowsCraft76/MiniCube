@@ -92,6 +92,7 @@
     "settings.info_box.game_directory_changed.detail": "Katalog gry został zaktualizowany.\nTwoje istniejące światy i ustawienia nie są przenoszone automatycznie.",
     "microsoft_auth.error_box.auth_fail.title": "Błąd",
     "microsoft_auth.error_box.auth_fail.detail": "Uwierzytelnianie nie powiodło się! Więcej szczegółów znajdziesz w dziennikach.",
+    "accounts.connection_window.button.cancel": "Anuluj",
     "accounts.window.title": "Zarządzaj kontami",
     "accounts.label.no_account": "Brak dostępnych kont",
     "accounts.button.add": "Dodaj konto",

@@ -92,6 +92,7 @@
     "settings.info_box.game_directory_changed.detail": "游戏目录已更新。\n您现有的世界和设置不会被自动移动。",
     "microsoft_auth.error_box.auth_fail.title": "错误",
     "microsoft_auth.error_box.auth_fail.detail": "身份验证失败！详情请查看日志。",
+    "accounts.connection_window.button.cancel": "取消",
     "accounts.window.title": "管理账户",
     "accounts.label.no_account": "没有可用的账户",
     "accounts.button.add": "添加账户",

@@ -92,6 +92,7 @@
     "settings.info_box.game_directory_changed.detail": "Répertoire du jeu mis à jour.\nVos mondes et paramètres existants ne sont pas déplacés automatiquement.",
     "microsoft_auth.error_box.auth_fail.title": "Erreur",
     "microsoft_auth.error_box.auth_fail.detail": "Échec de l’authentification ! Consultez les journaux pour plus de détails.",
+    "accounts.connection_window.button.cancel": "Annuler",
     "accounts.window.title": "Gérer les comptes",
     "accounts.label.no_account": "Aucun compte disponible",
     "accounts.button.add": "Ajouter un compte",

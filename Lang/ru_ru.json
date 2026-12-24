@@ -92,6 +92,7 @@
     "settings.info_box.game_directory_changed.detail": "Папка игры обновлена.\nВаши существующие миры и настройки автоматически не переносятся.",
     "microsoft_auth.error_box.auth_fail.title": "Ошибка",
     "microsoft_auth.error_box.auth_fail.detail": "Не удалось пройти аутентификацию! Подробности см. в журналах.",
+    "accounts.connection_window.button.cancel": "Отмена",
     "accounts.window.title": "Управление аккаунтами",
     "accounts.label.no_account": "Нет доступных аккаунтов",
     "accounts.button.add": "Добавить аккаунт",

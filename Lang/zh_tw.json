@@ -92,6 +92,7 @@
     "settings.info_box.game_directory_changed.detail": "遊戲目錄已更新。\n您現有的世界和設定不會自動移動。",
     "microsoft_auth.error_box.auth_fail.title": "錯誤",
     "microsoft_auth.error_box.auth_fail.detail": "驗證失敗！詳細資訊請查看記錄。",
+    "accounts.connection_window.button.cancel": "取消",
     "accounts.window.title": "管理帳號",
     "accounts.label.no_account": "沒有可用的帳號",
     "accounts.button.add": "新增帳號",
