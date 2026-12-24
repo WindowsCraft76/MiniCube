@@ -1,15 +1,13 @@
 # Security Policy - MiniCube
 
-**Last updated:** 2026-12-08
+**Last updated:** 2026-12-24
 
 ## Supported Versions
 
 | Version        | Supported          |
 | -------------- | ------------------ |
-| >= 0.10.2      | :white_check_mark: |
-| 0.8.0 - 0.10.1 | :warning:          |
-| 0.7.1          | :white_check_mark: |
-| 0.7.0          | :warning:          |
+| >= 0.11.0      | :white_check_mark: |
+| 0.7.0 - 0.10.2 | :warning:          |
 | < 0.7.0        | :x:                |
 
 :white_check_mark: **Supported** - :warning: **Not supported** (Safe) - :x: **Not supported** (Not safe)
